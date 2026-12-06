@@ -10,6 +10,9 @@ window.addEventListener("load", function() {
 document.querySelector("#play").addEventListener("click", function() {
 	console.log("Play Video");
 	video.play()
+	// update volumn info
+	document.querySelector("#volume").textContent = (video.volume * 100) + "%";
+
 });
 
 document.querySelector("#pause").addEventListener("click", function() {
