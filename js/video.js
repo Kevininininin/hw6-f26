@@ -49,3 +49,12 @@ document.querySelector("#mute").addEventListener("click", function() {
 		console.log("Video Muted");
 	}
 });
+
+document.querySelector("#slider").addEventListener("input", function() {
+	var vol = document.querySelector("#volume");
+	var sliderValue = this.value;
+	// converting the slider value from (0-100) to video.volumn (0-1)
+	video.volume = sliderValue / 100;
+	var currentVolume = video.volume * 100;
+	vol.textContent = currentVolume + "%";
+});
