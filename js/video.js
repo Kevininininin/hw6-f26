@@ -26,3 +26,26 @@ document.querySelector("#faster").addEventListener("click", function() {
 	video.playbackRate /= 0.9;
 	console.log("Playback speed:", video.playbackRate);
 });
+
+document.querySelector("#skip").addEventListener("click", function() {
+	if (video.currentTime + 10 > video.duration) {
+		video.currentTime = 0;
+	} else {
+		video.currentTime += 10;
+	}
+	console.log("Current video position:", video.currentTime);
+});
+
+document.querySelector("#mute").addEventListener("click", function() {
+	// if the current video is muted, on click, set it as unmute
+	if (video.muted) {
+		video.muted = false;
+		this.textContent = "Mute";
+		console.log("Video Unmuted");
+	} else {
+		// if the video is not muted, set video as muted
+		video.muted = true;
+		this.textContent = "Unmute";
+		console.log("Video Muted");
+	}
+});
